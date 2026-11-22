@@ -21,3 +21,6 @@ defmt = ["dep:defmt"]
 [[example]]
 name = "transport_protocol"
 required-features = ["alloc"]
+
+[[example]]
+name = "name_address_claim"
