@@ -251,6 +251,12 @@ pub enum Pgn {
     MemoryAccessRequest,
     /// RQST - Request
     Request,
+    /// Address Claimed / Cannot Claim Address
+    AddressClaimed,
+    /// NAME Management
+    NameManagement,
+    /// Commanded Address
+    CommandedAddress,
     /// ACKM - Acknowledgement
     Acknowledgement,
     /// TP.DT - Transport Protocol - Data Transfer
@@ -285,6 +291,9 @@ impl From<u32> for Pgn {
             55296 => Self::MemoryAccessResponse,
             55552 => Self::MemoryAccessRequest,
             59904 => Self::Request,
+            60928 => Self::AddressClaimed,
+            37632 => Self::NameManagement,
+            65240 => Self::CommandedAddress,
             59392 => Self::Acknowledgement,
             60160 => Self::TransportProtocolDataTransfer,
             60416 => Self::TransportProtocolConnectionManagement,
@@ -307,6 +316,9 @@ impl From<&Pgn> for u32 {
             Pgn::MemoryAccessResponse => 55296,
             Pgn::MemoryAccessRequest => 55552,
             Pgn::Request => 59904,
+            Pgn::AddressClaimed => 60928,
+            Pgn::NameManagement => 37632,
+            Pgn::CommandedAddress => 65240,
             Pgn::Acknowledgement => 59392,
             Pgn::TransportProtocolDataTransfer => 60160,
             Pgn::TransportProtocolConnectionManagement => 60416,
@@ -427,6 +439,18 @@ mod tests {
             0x2FFAB,
             "EDP bit and GE must both appear in the PGN"
         );
+    }
+
+    #[test]
+    fn network_management_pgns_roundtrip() {
+        for (pgn, raw) in [
+            (Pgn::AddressClaimed, 60_928),
+            (Pgn::NameManagement, 37_632),
+            (Pgn::CommandedAddress, 65_240),
+        ] {
+            assert_eq!(u32::from(pgn), raw);
+            assert_eq!(Pgn::from(raw), pgn);
+        }
     }
 
     #[test]
