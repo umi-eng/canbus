@@ -4,6 +4,8 @@
 
 pub mod diagnostic;
 mod id;
+pub mod name;
+pub mod network_management;
 pub mod prelude;
 pub mod signal;
 pub mod slot;

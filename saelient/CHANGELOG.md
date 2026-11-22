@@ -4,6 +4,8 @@
 
 - Expose signal ranges as constants.
 - Add bespoke error types for SLOTs and signals.
+- J1939-81 NAME encoding, address-claim, Commanded Address, and NAME
+  Management message payloads.
 
 ## v0.2.4
 
