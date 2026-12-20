@@ -5,6 +5,7 @@
 pub mod diagnostic;
 mod id;
 pub mod prelude;
+pub mod request;
 pub mod signal;
 pub mod slot;
 pub mod transport;

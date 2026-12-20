@@ -4,6 +4,7 @@
 
 - Expose signal ranges as constants.
 - Add bespoke error types for SLOTs and signals.
+- Add Request (PGN 59904) payload ser/de helper.
 
 ## v0.2.4
 
